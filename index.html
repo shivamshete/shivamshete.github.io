@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Shete | Salesforce Consultant & AI-Augmented Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b3e;
+  --navy2: #111f47;
+  --blue: #2d50a0;
+  --blue2: #3a5ba8;
+  --blue3: #5a8fd4;
+  --gold: #c4812a;
+  --gold2: #e8a84c;
+  --cream: #f5f2ea;
+  --cream2: #faf9f6;
+  --text: #1a2640;
+  --muted: #607080;
+  --border: #e0dbd0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream2);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,27,62,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  border-bottom: 1px solid rgba(90,143,212,0.2);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: #ede8da;
+  letter-spacing: -0.3px;
+}
+.nav-logo span { color: var(--gold2); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #8aaad0;
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  background: var(--blue2); color: #fff !important;
+  padding: 7px 16px; font-size: 11px !important;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--blue3) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(58,91,168,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58,91,168,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(45,80,160,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(123,163,224,0.3);
+  background: rgba(58,91,168,0.15);
+  color: #8ab0e0; font-size: 10px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 6px 20px; margin-bottom: 28px;
+  position: relative;
+}
+.badge-pip { width: 5px; height: 5px; background: var(--gold2); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 900; color: #f0eade;
+  line-height: 1; letter-spacing: -1px;
+  margin-bottom: 16px; position: relative;
+}
+.hero h1 span { color: var(--gold2); }
+.hero-sub {
+  font-size: 13px; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: #5a7fae;
+  margin-bottom: 32px; position: relative;
+}
+.hero-rule {
+  width: 320px; height: 1px; margin: 0 auto 32px;
+  background: linear-gradient(90deg, transparent, rgba(90,143,212,0.6) 30%, rgba(90,143,212,0.6) 70%, transparent);
+  position: relative;
+}
+.hero-desc {
+  max-width: 600px; font-size: 15px; line-height: 1.8;
+  color: #8099b8; font-weight: 300; margin-bottom: 40px;
+  position: relative;
+}
+.hero-desc strong { color: #b8d0e8; font-weight: 500; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; position: relative; }
+.btn-primary {
+  background: var(--blue2); color: #fff;
+  padding: 13px 28px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.2s;
+  border: 1px solid var(--blue2);
+}
+.btn-primary:hover { background: var(--blue3); }
+.btn-outline {
+  border: 1px solid rgba(90,143,212,0.4); color: #7aaad0;
+  padding: 13px 28px; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--blue3); color: #fff; }
+
+/* ── METRICS STRIP ── */
+.metrics {
+  background: var(--navy2);
+  border-top: 1px solid rgba(58,91,168,0.3);
+  border-bottom: 1px solid rgba(58,91,168,0.3);
+  padding: 40px 48px;
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 0;
+}
+.metric-item {
+  text-align: center; padding: 0 20px;
+  border-right: 1px solid rgba(58,91,168,0.2);
+}
+.metric-item:last-child { border-right: none; }
+.metric-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 900;
+  color: #ede8da; line-height: 1;
+  margin-bottom: 6px;
+}
+.metric-val span { color: var(--gold2); }
+.metric-lbl {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #4a6a90;
+}
+
+/* ── SECTIONS ── */
+section { padding: 88px 48px; }
+.container { max-width: 1060px; margin: 0 auto; }
+.sec-eyebrow {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--blue2);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.sec-eyebrow::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--blue2); }
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px); font-weight: 900;
+  color: var(--navy); line-height: 1.1; margin-bottom: 16px;
+}
+.sec-title span { color: var(--blue2); }
+.sec-sub { font-size: 14px; line-height: 1.75; color: var(--muted); max-width: 560px; font-weight: 300; }
+
+/* ── ABOUT ── */
+.about { background: var(--cream2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+.about-left p { font-size: 14px; line-height: 1.85; color: #445060; font-weight: 300; margin-bottom: 16px; }
+.about-left p strong { color: var(--navy); font-weight: 600; }
+.about-right { display: flex; flex-direction: column; gap: 16px; }
+.about-stat {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; background: var(--cream);
+  border-left: 3px solid var(--blue2);
+}
+.about-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900; color: var(--navy);
+  min-width: 56px;
+}
+.about-stat-num span { color: var(--blue2); }
+.about-stat-txt { font-size: 12px; color: var(--muted); line-height: 1.5; font-weight: 300; }
+.about-stat-txt strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
+
+/* ── PROJECTS ── */
+.projects { background: #f0ede6; }
+.projects-grid { display: flex; flex-direction: column; gap: 48px; margin-top: 52px; }
+
+.project-card {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+.project-card:hover { box-shadow: 0 12px 48px rgba(13,27,62,0.1); }
+
+.proj-header {
+  background: var(--navy);
+  padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
+}
+.proj-co-row { display: flex; align-items: center; gap: 12px; }
+.proj-company-tag {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; background: rgba(58,91,168,0.3);
+  border: 1px solid rgba(90,143,212,0.3); color: #7aaad0;
+  padding: 3px 10px;
+}
+.proj-client-tag {
+  font-size: 9px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold2);
+  background: rgba(196,129,42,0.1); border: 1px solid rgba(196,129,42,0.3);
+  padding: 3px 10px;
+}
+.proj-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: #f0eade;
+  margin-top: 10px; margin-bottom: 4px;
+}
+.proj-domain { font-size: 11px; color: #5a7fae; letter-spacing: 0.06em; font-style: italic; }
+.proj-period { font-size: 11px; color: #3a5a80; white-space: nowrap; }
+
+.proj-body { padding: 32px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+.proj-overview { grid-column: 1 / -1; }
+.proj-overview-text { font-size: 13.5px; line-height: 1.85; color: #445060; font-weight: 300; }
+.proj-overview-text strong { color: var(--navy); font-weight: 600; }
+
+.proj-section-lbl {
+  font-size: 8px; font-weight: 600; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--blue2);
+  margin-bottom: 14px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 10px; margin-bottom: 24px; }
+.impact-card {
+  background: var(--cream); padding: 14px 12px; text-align: center;
+  border: 1px solid var(--border);
+}
+.impact-card-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900; color: var(--navy); line-height: 1;
+}
+.impact-card-val.gold { color: var(--gold); }
+.impact-card-lbl { font-size: 9.5px; color: var(--muted); margin-top: 4px; font-weight: 300; line-height: 1.3; }
+
+.arch-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.arch-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; padding: 4px 10px;
+  border: 1px solid #c0cbdd; color: #2d4a80;
+  background: #ecf2fc; font-weight: 400;
+}
+.arch-pill.hot {
+  background: #ddeaf8; border-color: #b0c6ee;
+  color: var(--navy); font-weight: 500;
+}
+
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.feat-list li {
+  font-size: 12.5px; line-height: 1.6; color: #46566a;
+  padding-left: 16px; position: relative; font-weight: 300;
+}
+.feat-list li::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 5px; height: 5px; border: 1.5px solid var(--blue2); border-radius: 50%;
+}
+.feat-list li strong { color: var(--navy); font-weight: 500; }
+
+/* ── STACK ── */
+.stack { background: var(--navy); }
+.stack .sec-title { color: #f0eade; }
+.stack .sec-eyebrow { color: var(--gold2); }
+.stack .sec-eyebrow::after { background: var(--gold2); }
+.stack .sec-sub { color: #5a7fae; }
+
+.stack-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 48px; }
+.stack-group {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(58,91,168,0.2);
+  padding: 28px 24px;
+}
+.stack-group-title {
+  font-size: 8.5px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+}
+.stack-group-title::after { content: ''; flex: 1; height: 1px; background: rgba(196,129,42,0.2); }
+.skill-row { display: flex; flex-direction: column; gap: 10px; }
+.skill-item { display: flex; flex-direction: column; gap: 4px; }
+.skill-name { font-size: 11.5px; color: #aabbd0; font-weight: 400; display: flex; justify-content: space-between; }
+.skill-name span { color: var(--gold2); font-size: 10px; }
+.skill-bar-bg { height: 3px; background: rgba(58,91,168,0.2); overflow: hidden; }
+.skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue2), var(--blue3)); transition: width 1s ease; }
+
+/* ── CERTS ── */
+.certs { background: var(--cream); }
+.certs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 48px; }
+.cert-card {
+  background: var(--cream2); padding: 24px 20px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.cert-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--blue2), var(--blue3));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.cert-card:hover { border-color: #b0c6ee; box-shadow: 0 8px 32px rgba(45,80,160,0.1); }
+.cert-card:hover::after { transform: scaleX(1); }
+.cert-icon {
+  width: 36px; height: 36px; background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.cert-name { font-size: 11.5px; color: var(--text); font-weight: 500; line-height: 1.4; }
+.cert-issuer { font-size: 9.5px; color: var(--muted); letter-spacing: 0.06em; }
+.cert-badge-hot { font-size: 8px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: #fff3e0; color: #b87820; border: 1px solid #f0c870; padding: 2px 7px; }
+
+/* ── AI SECTION ── */
+.ai-section {
+  background: linear-gradient(135deg, var(--navy) 0%, #0a1530 100%);
+  position: relative; overflow: hidden;
+}
+.ai-section::before {
+  content: 'AI'; position: absolute; right: -40px; top: -40px;
+  font-family: 'Playfair Display', serif;
+  font-size: 280px; font-weight: 900;
+  color: rgba(58,91,168,0.04); line-height: 1;
+  pointer-events: none;
+}
+.ai-section .sec-title { color: #f0eade; }
+.ai-section .sec-eyebrow { color: var(--gold2); }
+.ai-section .sec-eyebrow::after { background: var(--gold2); }
+.ai-section .sec-sub { color: #5a7fae; }
+.ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 52px; align-items: start; }
+.ai-tools { display: flex; flex-direction: column; gap: 14px; }
+.ai-tool {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(58,91,168,0.25);
+  transition: border-color 0.2s;
+}
+.ai-tool:hover { border-color: rgba(90,143,212,0.5); }
+.ai-tool-icon {
+  width: 36px; height: 36px; min-width: 36px;
+  background: var(--blue2); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+}
+.ai-tool-name { font-size: 13px; font-weight: 500; color: #c8d8e8; margin-bottom: 3px; }
+.ai-tool-desc { font-size: 11.5px; color: #4a6a90; line-height: 1.5; font-weight: 300; }
+.ai-story { }
+.ai-story p { font-size: 14px; line-height: 1.85; color: #6080a0; font-weight: 300; margin-bottom: 16px; }
+.ai-story p strong { color: #b8d0e8; font-weight: 500; }
+.ai-story .quote {
+  border-left: 3px solid var(--gold2);
+  padding: 16px 20px; margin: 24px 0;
+  background: rgba(196,129,42,0.06);
+  font-style: italic; font-size: 14px; color: #8aaac0; line-height: 1.7;
+}
+
+/* ── AWARDS ── */
+.awards { background: #f0ede6; }
+.awards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.award-card {
+  background: var(--cream2); padding: 32px 28px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.award-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold2));
+}
+.award-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 900; color: var(--border);
+  line-height: 1; margin-bottom: -8px;
+}
+.award-name { font-size: 16px; font-weight: 600; color: var(--navy); }
+.award-org { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+.award-star { font-size: 22px; color: var(--gold); }
+
+/* ── CONTACT ── */
+.contact {
+  background: var(--navy);
+  text-align: center; padding: 88px 48px;
+}
+.contact .sec-title { color: #f0eade; }
+.contact .sec-eyebrow { justify-content: center; }
+.contact .sec-eyebrow { color: var(--gold2); }
+.contact .sec-eyebrow::after { background: var(--gold2); }
+.contact-sub { font-size: 15px; color: #5a7fae; max-width: 480px; margin: 0 auto 40px; line-height: 1.75; font-weight: 300; }
+.contact-cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.contact-card {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(58,91,168,0.3);
+  padding: 16px 24px; text-decoration: none; transition: all 0.2s;
+}
+.contact-card:hover { border-color: rgba(90,143,212,0.6); background: rgba(255,255,255,0.06); }
+.contact-card-icon { font-size: 18px; }
+.contact-card-lbl { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #3a5a80; }
+.contact-card-val { font-size: 13px; color: #8aaad0; font-weight: 400; }
+
+/* ── FOOTER ── */
+footer {
+  background: #08111f;
+  padding: 20px 48px; text-align: center;
+  font-size: 11px; color: #2a3a50; letter-spacing: 0.1em;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 64px 20px; }
+  .metrics { grid-template-columns: repeat(3,1fr); padding: 32px 20px; gap: 0; }
+  .metric-item:nth-child(4), .metric-item:nth-child(5) { border-top: 1px solid rgba(58,91,168,0.2); }
+  .about-grid, .ai-grid, .proj-body { grid-template-columns: 1fr; }
+  .proj-overview { grid-column: 1; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: repeat(2,1fr); }
+  .awards-grid { grid-template-columns: 1fr; }
+  .proj-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SS<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#ai">AI Edge</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span class="badge-pip"></span>8× Salesforce Certified · Agentforce Specialist · AI Associate</div>
+  <h1>Shivam<br><span>Shete</span></h1>
+  <p class="hero-sub">Salesforce Consultant &nbsp;·&nbsp; AI-Augmented Solution Engineer &nbsp;·&nbsp; Enterprise Transformation</p>
+  <div class="hero-rule"></div>
+  <p class="hero-desc">
+    I build <strong>enterprise Salesforce solutions</strong> that transform how governments serve citizens and how utilities serve customers — at the intersection of <strong>OmniStudio architecture, AI-augmented engineering, and consulting-grade delivery</strong>.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric-item fade-up">
+    <div class="metric-val">4<span>+</span></div>
+    <div class="metric-lbl">Years Enterprise Delivery</div>
+  </div>
+  <div class="metric-item fade-up">
+    <div class="metric-val">3</div>
+    <div class="metric-lbl">Enterprise Programs</div>
+  </div>
+  <div class="metric-item fade-up">
+    <div class="metric-val">60<span>+</span></div>
+    <div class="metric-lbl">Business Processes Built</div>
+  </div>
+  <div class="metric-item fade-up">
+    <div class="metric-val">8<span>×</span></div>
+    <div class="metric-lbl">Salesforce Certified</div>
+  </div>
+  <div class="metric-item fade-up">
+    <div class="metric-val">0</div>
+    <div class="metric-lbl">Post-GoLive Critical Defects</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">Who I Am</div>
+    <h2 class="sec-title fade-up">Consulting Depth.<br><span>Engineering Precision.</span></h2>
+    <p class="sec-sub fade-up">I don't just build Salesforce features. I architect solutions that survive scale, serve regulated industries, and deliver zero-defect outcomes in complex enterprise environments.</p>
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <p>I'm a <strong>Salesforce Consultant and AI-augmented Engineer</strong> currently at <strong>PwC Acceleration Centre</strong>, delivering enterprise transformation for Florida Power &amp; Light — one of North America's largest utility companies.</p>
+        <p>Before PwC, I spent 3.7 years at <strong>Accenture</strong> building Salesforce Public Sector solutions for US government clients — replacing a 40-year-old COBOL system for the State of Washington, and delivering a Child Welfare Case Management platform for government caseworkers.</p>
+        <p>My edge isn't just technical depth — it's the ability to <strong>sit in architecture discussions, analyse APIs, lead solution workshops, coordinate releases</strong>, and then go build the thing. I bridge consulting and engineering in a way most "developers" can't.</p>
+        <p>I'm also one of a select group of practitioners holding both <strong>Agentforce Specialist</strong> and <strong>AI Associate</strong> certifications, and I actively use <strong>Windsurf AI</strong> to deliver faster and better than traditional engineering workflows.</p>
+      </div>
+      <div class="about-right fade-up">
+        <div class="about-stat">
+          <div class="about-stat-num">2<span>×</span></div>
+          <div class="about-stat-txt"><strong>Pinnacle Award Winner</strong>Accenture's highest recognition — 2023 &amp; 2025</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num"><span>★</span></div>
+          <div class="about-stat-txt"><strong>ACE Award 2024</strong>Accenture Excellence in Delivery</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">25<span>%</span></div>
+          <div class="about-stat-txt"><strong>Throughput Improvement</strong>OmniScript refactoring: 5s → 3s load time</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">40<span>%</span></div>
+          <div class="about-stat-txt"><strong>Dev Effort Reduction</strong>Reusable metadata-driven OmniStudio framework</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">60<span>+</span></div>
+          <div class="about-stat-txt"><strong>Business Processes</strong>Built across LEEADS licensing platform</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">Enterprise Programs</div>
+    <h2 class="sec-title fade-up">Three Programs.<br><span>Real Impact.</span></h2>
+    <p class="sec-sub fade-up">Each project involved regulated industries, complex integrations, and high-stakes delivery. Here's how I approached the architecture and what was delivered.</p>
+
+    <div class="projects-grid">
+
+      <!-- FPL -->
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div>
+            <div class="proj-co-row">
+              <span class="proj-company-tag">PwC AC</span>
+              <span class="proj-client-tag">NextEra Energy / FPL</span>
+            </div>
+            <div class="proj-title">Florida Power &amp; Light — Agent Desktop Platform</div>
+            <div class="proj-domain">Energy &amp; Utilities · Salesforce OmniStudio · SAP Integration</div>
+          </div>
+          <div class="proj-period">Nov 2024 – Present</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-overview">
+            <div class="proj-section-lbl">Program Overview</div>
+            <p class="proj-overview-text">
+              FPL (Florida Power &amp; Light), part of NextEra Energy, serves over 5 million customers across Florida. I'm building the <strong>Salesforce OmniStudio-based Agent Desktop</strong> — the primary tool contact centre agents use when customers call about billing, usage, and account operations. The platform pulls live data from <strong>SAP via REST callouts</strong> through Integration Procedures, presents it in FlexCard-driven dashboards, and saves customer interactions via POST API and UCDP calls.
+            </p>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Key Features Delivered</div>
+            <ul class="feat-list">
+              <li><strong>Net Metering</strong> — Solar energy usage dashboard with bi-directional grid flow data</li>
+              <li><strong>Meter Read &amp; Usage History</strong> — Historical consumption via SAP GET callouts</li>
+              <li><strong>Complex Billing</strong> — Multi-rate plan billing breakdown for enterprise accounts</li>
+              <li><strong>Collections Management</strong> — Overdue account workflows and payment arrangement flows</li>
+              <li><strong>Deposit History &amp; Inquiry</strong> — Security deposit tracking and refund processing</li>
+              <li><strong>Tax Inquiry</strong> — Real-time tax calculation and exemption lookup</li>
+              <li><strong>Envelope Suppression</strong> — Paperless billing preference management</li>
+              <li><strong>Payment Processing</strong> — Multi-channel payment capture and confirmation via UCDP</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Architecture Stack</div>
+            <div class="arch-pills">
+              <span class="arch-pill hot">OmniStudio</span>
+              <span class="arch-pill hot">FlexCards</span>
+              <span class="arch-pill hot">Integration Procedures</span>
+              <span class="arch-pill hot">REST APIs</span>
+              <span class="arch-pill">SAP S/4HANA</span>
+              <span class="arch-pill">UCDP Calls</span>
+              <span class="arch-pill">POST API Flows</span>
+              <span class="arch-pill">Apex</span>
+              <span class="arch-pill">LWC</span>
+              <span class="arch-pill">Azure DevOps</span>
+              <span class="arch-pill">GitHub CI/CD</span>
+              <span class="arch-pill">Windsurf AI</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">My Architecture Approach</div>
+            <ul class="feat-list">
+              <li>Each feature built as an <strong>independent FlexCard module</strong> with its own Integration Procedure — enabling isolated testing and parallel development</li>
+              <li>Single <strong>IP orchestration layer</strong> for all SAP callouts — centralising authentication, error handling, and response transformation</li>
+              <li>Collaborated with SAP integration architects on <strong>API schema design and payload mapping</strong></li>
+              <li>Led release coordination across multiple workstreams via Azure DevOps sprint gates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEEADS -->
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div>
+            <div class="proj-co-row">
+              <span class="proj-company-tag">Accenture</span>
+              <span class="proj-client-tag">State of Washington</span>
+            </div>
+            <div class="proj-title">LCB LEEADS — Legacy Licensing System Modernisation</div>
+            <div class="proj-domain">Public Sector · Salesforce Public Sector Solution · COBOL Migration</div>
+          </div>
+          <div class="proj-period">Mar 2021 – 2023</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-overview">
+            <div class="proj-section-lbl">Program Overview</div>
+            <p class="proj-overview-text">
+              The State of Washington Liquor and Cannabis Board engaged Accenture to replace a <strong>40-year-old COBOL legacy application</strong> — a system so old it was no longer supported by its ECM vendor, posing catastrophic data security and failure risks. The replacement: <strong>LEEADS (Licensing, Education, Enforcement &amp; Administrative Data System)</strong> — a Salesforce Public Sector Solution + OmniStudio platform spanning <strong>60+ business processes</strong>, enabling Washington State constituents to self-serve online for licensing, permits, and fee payments across cannabis, spirits, and specialty categories.
+            </p>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Impact Metrics</div>
+            <div class="impact-grid">
+              <div class="impact-card"><div class="impact-card-val">60<span style="font-size:16px;">+</span></div><div class="impact-card-lbl">Business Processes</div></div>
+              <div class="impact-card"><div class="impact-card-val gold">40</div><div class="impact-card-lbl">Year Legacy Replaced</div></div>
+              <div class="impact-card"><div class="impact-card-val">0</div><div class="impact-card-lbl">Critical Go-Live Defects</div></div>
+              <div class="impact-card"><div class="impact-card-val">2</div><div class="impact-card-lbl">Major Releases</div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Key Contributions</div>
+            <ul class="feat-list">
+              <li>Designed and built critical <strong>reusable OmniStudio components</strong> used across multiple license types — reducing duplication and future dev effort</li>
+              <li>Built <strong>USPS Address Validation</strong> REST API integration for constituent application submissions</li>
+              <li>Engineered complex OmniScripts, FlexCards, DataRaptors, and Integration Procedures for 60+ licensing workflows</li>
+              <li>Collaborated with the <strong>Technical Architect</strong> on COBOL-to-Salesforce data migration strategy</li>
+              <li>Contributed to both Release 1 (core licensing) and Release 2 (expanded permit system)</li>
+              <li>Conducted unit testing and UAT triage — delivered with zero critical post-launch defects</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Architecture Stack</div>
+            <div class="arch-pills">
+              <span class="arch-pill hot">Salesforce Public Sector</span>
+              <span class="arch-pill hot">OmniStudio</span>
+              <span class="arch-pill hot">OmniScripts</span>
+              <span class="arch-pill hot">DataRaptors</span>
+              <span class="arch-pill">FlexCards</span>
+              <span class="arch-pill">Integration Procedures</span>
+              <span class="arch-pill">Apex Triggers</span>
+              <span class="arch-pill">LWC</span>
+              <span class="arch-pill">USPS REST API</span>
+              <span class="arch-pill">Experience Cloud</span>
+              <span class="arch-pill">Salesforce Flow</span>
+              <span class="arch-pill">Azure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Child Welfare -->
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div>
+            <div class="proj-co-row">
+              <span class="proj-company-tag">Accenture</span>
+              <span class="proj-client-tag">US Government / Public Sector</span>
+            </div>
+            <div class="proj-title">Child Welfare Case Management System</div>
+            <div class="proj-domain">Public Sector · Government · Citizen-Facing Portal · Experience Cloud</div>
+          </div>
+          <div class="proj-period">2023 – Oct 2024</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-overview">
+            <div class="proj-section-lbl">Program Overview</div>
+            <p class="proj-overview-text">
+              A US government child welfare agency needed to <strong>digitise the full lifecycle of child protective services</strong> — from initial abuse/neglect reports through intake, investigation, assessment, case planning, court processing, and foster family licensing. I delivered core OmniStudio-based workflows and an Experience Cloud portal enabling <strong>caseworkers and families to manage cases, submit documents, and track status in real time</strong> — with zero post-go-live critical defects.
+            </p>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Impact Metrics</div>
+            <div class="impact-grid">
+              <div class="impact-card"><div class="impact-card-val">5→3<span style="font-size:12px;">s</span></div><div class="impact-card-lbl">OmniScript Load Time</div></div>
+              <div class="impact-card"><div class="impact-card-val">25<span style="font-size:16px;">%</span></div><div class="impact-card-lbl">Throughput Gain</div></div>
+              <div class="impact-card"><div class="impact-card-val">15<span style="font-size:16px;">%</span></div><div class="impact-card-lbl">Completion Rate ↑</div></div>
+              <div class="impact-card"><div class="impact-card-val gold">0</div><div class="impact-card-lbl">Critical Defects</div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Modules Delivered</div>
+            <ul class="feat-list">
+              <li><strong>Intake &amp; Screening</strong> — Hotline case creation, eligibility screening, caseworker assignment</li>
+              <li><strong>Assessment Management</strong> — Dynamic safety, risk, and needs assessment OmniScripts</li>
+              <li><strong>Case Planning</strong> — Action plans, service referrals, court processing integration</li>
+              <li><strong>License Management</strong> — Foster family application tracking, compliance, renewals</li>
+              <li><strong>Activities &amp; Tasks</strong> — Caseworker task flows via Record-Triggered and Screen Flows</li>
+              <li><strong>Experience Cloud Portal</strong> — Real-time case tracking and secure document submission for families</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="proj-section-lbl">Architecture Stack</div>
+            <div class="arch-pills">
+              <span class="arch-pill hot">OmniStudio</span>
+              <span class="arch-pill hot">Experience Cloud</span>
+              <span class="arch-pill hot">OmniScripts</span>
+              <span class="arch-pill">DataRaptors</span>
+              <span class="arch-pill">Integration Procedures</span>
+              <span class="arch-pill">Record-Triggered Flows</span>
+              <span class="arch-pill">Screen Flows</span>
+              <span class="arch-pill">Apex</span>
+              <span class="arch-pill">LWC</span>
+              <span class="arch-pill">Permission Sets</span>
+              <span class="arch-pill">Audience Config</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="stack" id="stack">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">Technical Depth</div>
+    <h2 class="sec-title fade-up">The Stack Behind<br>the <span style="color:var(--gold2)">Delivery</span></h2>
+    <p class="sec-sub fade-up">Built over 4+ years across regulated enterprise environments. Not a list of buzzwords — these are tools I've used to deliver production systems at scale.</p>
+
+    <div class="stack-grid">
+      <div class="stack-group fade-up">
+        <div class="stack-group-title">Salesforce Platform</div>
+        <div class="skill-row">
+          <div class="skill-item"><div class="skill-name">OmniStudio (Vlocity)<span>Expert</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:96%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Apex Development<span>Advanced</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Lightning Web Components<span>Advanced</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Salesforce Flows<span>Advanced</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Experience Cloud<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="stack-group fade-up">
+        <div class="stack-group-title">OmniStudio Components</div>
+        <div class="skill-row">
+          <div class="skill-item"><div class="skill-name">OmniScripts<span>Expert</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:96%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">FlexCards<span>Expert</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:94%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Integration Procedures<span>Expert</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:93%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">DataRaptors<span>Advanced</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Reusable Framework Design<span>Advanced</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="stack-group fade-up">
+        <div class="stack-group-title">Consulting & Delivery</div>
+        <div class="skill-row">
+          <div class="skill-item"><div class="skill-name">Requirement Analysis<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:84%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Solution Design<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">API Analysis<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Agile / Release Mgmt<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="skill-name">Azure DevOps / GitHub<span>Strong</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certifications">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">Validated Expertise</div>
+    <h2 class="sec-title fade-up">8 Certifications.<br><span>Zero Fluff.</span></h2>
+    <p class="sec-sub fade-up">Every certification is backed by real production experience in the same domain. These aren't trophies — they're proof of technical range.</p>
+    <div class="certs-grid">
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <div class="cert-name">Salesforce Certified Agentforce Specialist</div>
+          <div class="cert-issuer">Salesforce · 2024</div>
+        </div>
+        <div class="cert-badge-hot">New · Rare</div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🧠</div>
+        <div>
+          <div class="cert-name">Salesforce Certified AI Associate</div>
+          <div class="cert-issuer">Salesforce · 2024</div>
+        </div>
+        <div class="cert-badge-hot">AI Era</div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">⚡</div>
+        <div>
+          <div class="cert-name">Salesforce Platform Developer I</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🔧</div>
+        <div>
+          <div class="cert-name">Salesforce Certified OmniStudio Developer</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+        <div class="cert-badge-hot">Specialist</div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">Salesforce Data Cloud Consultant</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">💼</div>
+        <div>
+          <div class="cert-name">Salesforce Sales Cloud Consultant</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">🛡️</div>
+        <div>
+          <div class="cert-name">Salesforce Certified Administrator</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+      </div>
+      <div class="cert-card fade-up">
+        <div class="cert-icon">📱</div>
+        <div>
+          <div class="cert-name">Salesforce Certified Platform App Builder</div>
+          <div class="cert-issuer">Salesforce</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">The Modern Edge</div>
+    <h2 class="sec-title fade-up">AI-Augmented<br><span style="color:var(--gold2)">Engineering</span></h2>
+    <p class="sec-sub fade-up">Most Salesforce developers code the same way they did in 2018. I don't. Here's how AI has changed how I deliver.</p>
+    <div class="ai-grid">
+      <div class="ai-tools fade-up">
+        <div class="ai-tool">
+          <div class="ai-tool-icon">W</div>
+          <div>
+            <div class="ai-tool-name">Windsurf AI</div>
+            <div class="ai-tool-desc">My primary development environment. Used for accelerating analysis, generating complex OmniStudio logic, debugging integration flows, and writing technical documentation — consistently delivering the fastest throughput on the team.</div>
+          </div>
+        </div>
+        <div class="ai-tool">
+          <div class="ai-tool-icon">GH</div>
+          <div>
+            <div class="ai-tool-name">GitHub + Copilot</div>
+            <div class="ai-tool-desc">AI-assisted code review, PR descriptions, branching strategy management, and CI/CD pipeline optimisation across multi-workstream delivery.</div>
+          </div>
+        </div>
+        <div class="ai-tool">
+          <div class="ai-tool-icon">SF</div>
+          <div>
+            <div class="ai-tool-name">Salesforce Agentforce</div>
+            <div class="ai-tool-desc">Certified specialist. Understanding how autonomous AI agents interact with Salesforce data, flows, and actions — the next frontier of enterprise automation.</div>
+          </div>
+        </div>
+        <div class="ai-tool">
+          <div class="ai-tool-icon">AI</div>
+          <div>
+            <div class="ai-tool-name">AI-Assisted Analysis</div>
+            <div class="ai-tool-desc">Using AI for API schema analysis, requirement interpretation, solution documentation, and requirement-to-design translation in consulting workshops.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-story fade-up">
+        <p>The Salesforce ecosystem is moving fast. <strong>Agentforce, Data Cloud, and AI-native flows</strong> are changing what enterprise CRM means. Most developers are still catching up.</p>
+        <p>I'm already there — not just as a certification holder, but as an engineer who uses AI daily to deliver better outcomes. At PwC, <strong>Windsurf AI</strong> has become my most productive tool alongside OmniStudio itself.</p>
+        <div class="quote">
+          "It's not about replacing engineering with AI. It's about compressing the gap between understanding a problem and delivering the solution."
+        </div>
+        <p>For clients like FPL and State of Washington, speed and accuracy aren't nice-to-haves. They're contractual requirements. <strong>AI-augmented engineering is how I meet them consistently.</strong></p>
+        <p>I hold both <strong>Agentforce Specialist</strong> and <strong>AI Associate</strong> certifications — placing me in the top percentile of Salesforce practitioners for AI-era readiness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards" id="awards">
+  <div class="container">
+    <div class="sec-eyebrow fade-up">Recognition</div>
+    <h2 class="sec-title fade-up">Three Awards.<br><span>Three Years.</span></h2>
+    <p class="sec-sub fade-up">Accenture's recognition program evaluates delivery quality, client impact, and team contribution. Winning once is good. Three times in a row means something.</p>
+    <div class="awards-grid">
+      <div class="award-card fade-up">
+        <div class="award-year">2025</div>
+        <div class="award-star">★★★★★</div>
+        <div class="award-name">Pinnacle Award</div>
+        <div class="award-org">Accenture Recognition Program · 2025</div>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-year">2024</div>
+        <div class="award-star">★★★★★</div>
+        <div class="award-name">ACE Award</div>
+        <div class="award-org">Accenture Excellence in Delivery · 2024</div>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-year">2023</div>
+        <div class="award-star">★★★★★</div>
+        <div class="award-name">Pinnacle Award</div>
+        <div class="award-org">Accenture Recognition Program · 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-eyebrow" style="justify-content:center;">Let's Talk</div>
+    <h2 class="sec-title" style="color:#f0eade;">Available for the<br><span style="color:var(--gold2)">Right Opportunity</span></h2>
+    <p class="contact-sub">Looking for enterprise consulting, product engineering, or Salesforce transformation roles at top-tier firms. Let's have a conversation.</p>
+    <div class="hero-rule" style="margin-bottom:0;"></div>
+    <div class="contact-cards">
+      <a href="mailto:shivamshete29@gmail.com" class="contact-card">
+        <span class="contact-card-icon">✉</span>
+        <div><div class="contact-card-lbl">Email</div><div class="contact-card-val">shivamshete29@gmail.com</div></div>
+      </a>
+      <a href="tel:+917397978868" class="contact-card">
+        <span class="contact-card-icon">📱</span>
+        <div><div class="contact-card-lbl">Phone</div><div class="contact-card-val">+91 7397978868</div></div>
+      </a>
+      <a href="https://linkedin.com/in/sheteshivam" target="_blank" class="contact-card">
+        <span class="contact-card-icon">💼</span>
+        <div><div class="contact-card-lbl">LinkedIn</div><div class="contact-card-val">linkedin.com/in/sheteshivam</div></div>
+      </a>
+      <a href="#" class="contact-card">
+        <span class="contact-card-icon">📍</span>
+        <div><div class="contact-card-lbl">Location</div><div class="contact-card-val">Pune, Maharashtra, India</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shivam Surendra Shete · Salesforce Consultant · AI-Augmented Solution Engineer · Pune, India</p>
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? '#fff' : '';
+  });
+});
+</script>
+</body>
+</html>
